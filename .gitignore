@@ -12,4 +12,4 @@ results/stats/blocks/
 __pycache__/
 *.pyc
 .DS_Store
-seq_venv/
+*.pdf
