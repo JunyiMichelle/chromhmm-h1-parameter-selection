@@ -1,0 +1,11 @@
+state	name
+1	Strong transcription
+2	Transcription transition
+3	5' transcription
+4	Active promoter/enhancer
+5	Bivalent TSS
+6	Polycomb repressed
+7	Heterochromatin
+8	Quiescent
+9	Weak/primed enhancer
+10	Flanking promoter/enhancer

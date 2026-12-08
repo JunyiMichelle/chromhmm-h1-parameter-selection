@@ -1,0 +1,1 @@
+{"seconds": 854.3147838115692, "cmd": ["java", "-mx8G", "-jar", "ChromHMM/ChromHMM.jar", "LearnModel", "-p", "4", "-b", "200", "-d", "10.0", "-r", "500", "-init", "random", "-nobrowser", "-noenrich", "-noautoopen", "-s", "7", "data/masked", "final/K10_d10_r500_s7", "10", "hg38"]}

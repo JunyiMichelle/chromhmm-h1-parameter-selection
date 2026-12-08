@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# ChromHMM parameter-selection pipeline: configuration
+# All paths are relative to the directory you run the script from.
+# ---------------------------------------------------------------------------
+
+# --- ChromHMM installation -------------------------------------------------
+chromhmm_jar: ChromHMM/ChromHMM.jar          # path to ChromHMM.jar
+chromhmm_dir: ChromHMM                         # contains CHROMSIZES/, COORDS/, ANCHORFILES/
+java_mem: 8G                                  # -Xmx for each ChromHMM job
+threads_per_job: 4                             # LearnModel -p
+parallel_jobs: 1                               # how many LearnModel runs at once (jobs x threads <= cores)
+
+# --- Data ------------------------------------------------------------------
+cell_type: H1                                  # ENCODE biosample term name
+assembly: hg38                                 # ChromHMM assembly name (ENCODE GRCh38 == hg38)
+encode_assembly: GRCh38
+bin_size: 200
+chrom_sizes: ChromHMM/CHROMSIZES/hg38.txt
+blacklist_url: https://github.com/Boyle-Lab/Blacklist/raw/master/lists/hg38-blacklist.v2.bed.gz
+
+# Histone marks (ENCODE target labels). H2AFZ == H2A.Z
+marks: [H3K4me1, H3K4me2, H3K4me3, H3K9ac, H3K9me3, H3K27ac,
+        H3K27me3, H3K36me3, H3K79me2, H4K20me1, H2AFZ]
+
+# Optional: force a specific ENCODE experiment per mark (otherwise the
+# experiment with the fewest serious audit flags is chosen automatically).
+experiment_override: {}
+#  H3K4me3: ENCSR443YAS
+
+# Chromosomes used at all (chrY / chrM excluded by default)
+chromosomes: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr8, chr9, chr10, chr11,
+              chr12, chr13, chr14, chr15, chr16, chr17, chr18, chr19, chr20,
+              chr21, chr22, chrX]
+
+# Held-out chromosomes for the held-out log-likelihood (never seen in training)
+heldout_chromosomes: [chr8, chr17]
+
+# --- Directories -----------------------------------------------------------
+dirs:
+  raw: data/raw                 # downloaded BAMs
+  binarized: data/binarized     # BinarizeBam output
+  masked: data/masked           # blacklist-masked binarized files (used for everything)
+  runs: runs                    # one subdir per LearnModel run
+  results: results              # metrics tables + figures + report.html
+  final: final                  # final model trained on all chromosomes
+
+# --- Interpretation --------------------------------------------------------
+# Emission probability above which a mark counts as "present" in a state
+emission_high: 0.30

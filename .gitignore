@@ -1,0 +1,15 @@
+# raw and processed data (re-creatable with download/binarize/mask)
+data/
+
+# ChromHMM installation and model runs
+ChromHMM/
+runs/
+final/*/*.bed
+final/*/*.bed.gz
+
+# cached / temporary files
+results/stats/blocks/
+__pycache__/
+*.pyc
+.DS_Store
+seq_venv/

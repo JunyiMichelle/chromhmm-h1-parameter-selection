@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+# MOCK of `java -jar ChromHMM.jar LearnModel ...` for testing only
+import sys, os, numpy as np, pandas as pd
+a = sys.argv[1:]
+i = a.index("LearnModel"); a = a[i+1:]
+seed = int(a[a.index("-s")+1]) if "-s" in a else 0
+d = float(a[a.index("-d")+1]); r = int(a[a.index("-r")+1])
+indir, outdir, K = a[-4], a[-3], int(a[-2])
+T = pd.read_csv("results/sim_true_emissions.csv", index_col=0)
+rng = np.random.default_rng(seed*100+K)
+E = T.values
+E = E[:K] if K <= len(E) else np.vstack([E, np.clip(E[rng.integers(0,len(E),K-len(E))] + rng.normal(0,.05,(K-len(E),E.shape[1])),.01,.99)])
+E = np.clip(E + rng.normal(0, .02, E.shape), .001, .999)
+A = np.full((K,K), .02/(max(K-1,1))); np.fill_diagonal(A, .98 if K>1 else 1)
+niter = min(r, int(5 + 3*np.log10(1/d)) )
+ll = -6e5 * (1 + 1/K) - rng.random()*1000
+print("Iteration Estimated Log Likelihood Change in Likelihood Total Time (secs)")
+for it in range(1, niter+1): print(f"     {it}\t\t{ll - 1e5/it:.3f}\t\t1.0\t\t2.0")
+with open(os.path.join(outdir, f"model_{K}.txt"), "w") as f:
+    f.write(f"{K}\t{E.shape[1]}\tE\t{ll}\t{niter}\n")
+    for k in range(K): f.write(f"probinit\t{k+1}\t{1/K}\n")
+    for i in range(K):
+        for j in range(K): f.write(f"transitionprobs\t{i+1}\t{j+1}\t{A[i,j]}\n")
+    for k in range(K):
+        for m, mn in enumerate(T.columns):
+            f.write(f"emissionprobs\t{k+1}\t{m}\t{mn}\t0\t{1-E[k,m]}\n")
+            f.write(f"emissionprobs\t{k+1}\t{m}\t{mn}\t1\t{E[k,m]}\n")
